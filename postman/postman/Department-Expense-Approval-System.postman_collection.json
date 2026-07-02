@@ -1,0 +1,186 @@
+{
+  "info": {
+    "name": "Department Expense Approval System",
+    "description": "API collection for the Department Expense Approval System mini project. Covers expense claim submission/review, department budget management, monthly summary, and metadata endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "claimId", "value": "1" },
+    { "key": "budgetId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Meta",
+      "item": [
+        {
+          "name": "Get Dropdown Options (Departments & Categories)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/meta/options", "host": ["{{baseUrl}}"], "path": ["meta", "options"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Expense Claims",
+      "item": [
+        {
+          "name": "Submit Expense Claim (FR-1)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeName\": \"Priya Sharma\",\n  \"department\": \"Engineering\",\n  \"expenseCategory\": \"Travel\",\n  \"amount\": 4500.00,\n  \"expenseDate\": \"2026-06-15\",\n  \"description\": \"Client site visit - cab and train fare\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/claims", "host": ["{{baseUrl}}"], "path": ["claims"] }
+          }
+        },
+        {
+          "name": "List / Filter Claims (FR-5)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/claims?department=Engineering&month=6&year=2026&status=PENDING&category=Travel",
+              "host": ["{{baseUrl}}"],
+              "path": ["claims"],
+              "query": [
+                { "key": "department", "value": "Engineering" },
+                { "key": "month", "value": "6" },
+                { "key": "year", "value": "2026" },
+                { "key": "status", "value": "PENDING" },
+                { "key": "category", "value": "Travel" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List All Claims (no filters)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/claims", "host": ["{{baseUrl}}"], "path": ["claims"] }
+          }
+        },
+        {
+          "name": "Get Claim By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/claims/{{claimId}}", "host": ["{{baseUrl}}"], "path": ["claims", "{{claimId}}"] }
+          }
+        },
+        {
+          "name": "Approve Claim (FR-2 / FR-4)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVED\",\n  \"reviewRemark\": \"Approved - within budget\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/claims/{{claimId}}/review", "host": ["{{baseUrl}}"], "path": ["claims", "{{claimId}}", "review"] }
+          }
+        },
+        {
+          "name": "Reject Claim (FR-2)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"REJECTED\",\n  \"reviewRemark\": \"Missing receipt / not eligible\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/claims/{{claimId}}/review", "host": ["{{baseUrl}}"], "path": ["claims", "{{claimId}}", "review"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Department Budgets",
+      "item": [
+        {
+          "name": "Create Department Budget (FR-3)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"department\": \"Engineering\",\n  \"budgetMonth\": 6,\n  \"budgetYear\": 2026,\n  \"budgetAmount\": 100000.00\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/budgets", "host": ["{{baseUrl}}"], "path": ["budgets"] }
+          }
+        },
+        {
+          "name": "Update Department Budget",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"department\": \"Engineering\",\n  \"budgetMonth\": 6,\n  \"budgetYear\": 2026,\n  \"budgetAmount\": 120000.00\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/budgets/{{budgetId}}", "host": ["{{baseUrl}}"], "path": ["budgets", "{{budgetId}}"] }
+          }
+        },
+        {
+          "name": "List All Budgets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/budgets", "host": ["{{baseUrl}}"], "path": ["budgets"] }
+          }
+        },
+        {
+          "name": "List Budgets By Month/Year",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/budgets?month=6&year=2026",
+              "host": ["{{baseUrl}}"],
+              "path": ["budgets"],
+              "query": [
+                { "key": "month", "value": "6" },
+                { "key": "year", "value": "2026" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Department Budget",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/budgets/{{budgetId}}", "host": ["{{baseUrl}}"], "path": ["budgets", "{{budgetId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Monthly Summary",
+      "item": [
+        {
+          "name": "Get Monthly Finance Summary (FR-6)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/summary?department=Engineering&month=6&year=2026",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary"],
+              "query": [
+                { "key": "department", "value": "Engineering" },
+                { "key": "month", "value": "6" },
+                { "key": "year", "value": "2026" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
